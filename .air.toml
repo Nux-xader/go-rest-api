@@ -1,0 +1,30 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/main.exe cmd/server/main.go"
+  bin = "./tmp/main.exe"
+  include_ext = ["go", "tpl", "tmpl", "html", "sql"]
+  exclude_dir = ["assets", "tmp", "vendor", "node_modules", "database/migrations"]
+  follow_symlink = true
+  delay = 1000 # ms
+
+[run]
+  cmds = ["./tmp/main.exe"]
+  # If you use the following, you need to manually manage the port
+  # cmd = "./tmp/main"
+  # full_bin = "APP_ENV=development go run cmd/server/main.go"
+  # watch_ext = ["go"]
+  # log = "air_log.log"
+
+[log]
+  time = true
+
+[color]
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  clean_on_exit = true
